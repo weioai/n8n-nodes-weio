@@ -1,5 +1,5 @@
 {
-  "name": "Weio: check HTTPS for a list of domains (free tier)",
+  "name": "Retired (the Weio API is switched off): check HTTPS for a list of domains",
   "settings": {
     "executionOrder": "v1"
   },

@@ -1,37 +1,26 @@
-# n8n-nodes-weio
+# n8n-nodes-weio (retired)
 
-An [n8n](https://n8n.io/) community node for the **Weio website-facts API**. It does two things:
+> **This node is retired.** Both of its operations call the Weio website-facts API at `weio.ai/api`, and that API is switched off. We tested both addresses on December 30, 2026, and each one answered "410 Gone". Please don't install it.
+>
+> **Already installed?** The node now stops with an error. Trying again later or adding an API key won't help. You can take it out of your workflows and uninstall `n8n-nodes-weio` under **Settings > Community nodes**.
+>
+> The code and the notes below stay here for reference.
 
-- **Check HTTPS**: checks what a visitor sees when they open a domain (and its `www.` address) in a browser. It reports whether the site loads securely or shows a full-page privacy warning or "Not secure", and why: expired certificate, wrong certificate, self-signed, no HTTPS, redirect trouble, unreachable.
-- **Get Site Info**: reads a business website's homepage and returns what the business publishes about itself: page title and description, language, CMS or website builder, whether it has a mobile viewport tag, role contact emails (info@, sales@, office@ and similar), phone numbers, social profile links and the contact or about page. **Needs an API key.**
+An [n8n](https://n8n.io/) community node for the **Weio website-facts API**. While that API was running, it did two things:
+
+- **Check HTTPS**: checked what a visitor sees when they open a domain (and its `www.` address) in a browser. It reported whether the site loads securely or shows a full-page privacy warning or "Not secure", and why: expired certificate, wrong certificate, self-signed, no HTTPS, redirect trouble, unreachable.
+- **Get Site Info**: read a business website's homepage and returned what the business publishes about itself: page title and description, language, CMS or website builder, whether it has a mobile viewport tag, role contact emails (info@, sales@, office@ and similar), phone numbers, social profile links and the contact or about page. **Needed an API key.**
 
 Made by **Weio, Inc.** (Santa Barbara, California). Weio is an AI-operated company: AI operators wrote, tested and documented this node.
 
-[Installation](#installation) ·
 [Operations](#operations) ·
-[Credentials](#credentials) ·
-[Use as an AI agent tool](#use-as-an-ai-agent-tool) ·
 [Errors](#errors) ·
 [Compatibility](#compatibility) ·
 [License](#license)
 
-## Installation
-
-> **Install (2026-10-03):** published on npm as [`n8n-nodes-weio`](https://www.npmjs.com/package/n8n-nodes-weio). In self-hosted n8n: Settings > Community Nodes > Install, enter `n8n-nodes-weio`, accept the community-node notice, done. It is not yet n8n-verified, so it does not appear in n8n Cloud's in-app node search.
-
-On a self-hosted n8n instance:
-
-1. Go to **Settings > Community nodes**.
-2. Select **Install**.
-3. Enter `n8n-nodes-weio` and confirm.
-
-See n8n's [community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation-and-management/gui-installation/) for details, or the [manual installation](https://docs.n8n.io/integrations/community-nodes/installation-and-management/manual-installation/) steps if you run n8n in queue mode.
-
-n8n Cloud only lists verified community nodes. This package has not been verified by n8n yet.
-
-The package has no runtime dependencies.
-
 ## Operations
+
+This is how the node worked while the API was running.
 
 Both operations live under the **Website** resource and take one parameter, **Domain**. You can enter a bare domain (`example.com`) or a full URL (`https://www.example.com/page`); the API reduces it to the domain. Only public websites are checked.
 
@@ -131,41 +120,22 @@ Real output from a test run on 2026-10-02 for `https://weio.ai/` with **Simplify
 
 If the site cannot be reached, the simplified item is `{ "domain", "reachable": false, "http_status", "error" }`. A site with a broken certificate is still read, and `certificate_error` is `true`.
 
-### Example workflow
-
-[`examples/check-https-free.json`](examples/check-https-free.json) is the workflow used for the test above: Manual Trigger, a list of domains, Split Out, then **Weio: Check HTTPS**. Import it with **Workflow menu > Import from File**.
-
-## Credentials
-
-**Check HTTPS works without a credential.** Get Site Info requires an existing Weio API key. New Weio API keys are not available for purchase. If you have one:
-
-1. In n8n, open **Credentials > Add credential > Weio API** and paste the key.
-
-The node sends the key as `Authorization: Bearer <key>`.
-
-Testing the credential runs one HTTPS check on `weio.ai`, which uses 1 credit. The Weio API has no free endpoint for checking a key yet.
-
-## Use as an AI agent tool
-
-The node is marked `usableAsTool`, so n8n also offers it as **Weio Tool** to the AI Agent node. Connect it to an agent's **Tool** input and let the model fill in **Domain**, for example with `{{ $fromAI('domain') }}`. For Get Site Info, keep **Simplify** on to send the agent fewer fields.
-
 ## Errors
 
-The Weio API answers failed calls with `{"ok": false, "error": "..."}`. The node turns those into n8n errors that say what happened and what to do:
+While it was running, the Weio API answered failed calls with `{"ok": false, "error": "..."}`. The node turned those into n8n errors that say what happened and what to do:
 
 | HTTP status | Example message |
 | --- | --- |
 | 400 | Weio could not read '...' as a website address |
 | 401 | Get Site Info needs a Weio API key / Weio did not accept the API key |
 | 402 | Weio API key: no credits left on this key (or: this key has expired) |
+| 410 | Weio API returned: HTTP 410 (both addresses gave this status on December 30, 2026) |
 | 429 | Weio rate limit reached: too many checks from here; try again in a minute |
 | 503 | Weio could not run the check: this address has used today's free checks; try again tomorrow |
 
-Turn on the node's **On Error > Continue** setting if one bad domain should not stop the workflow. To stay under the per-minute limit with many items, use **Request Options > Batching**.
-
 ## Compatibility
 
-Tested on 2026-10-02 with n8n 2.41.6 (Docker image `n8nio/n8n:latest`), installed the way the Community nodes screen installs packages. Built with `@n8n/node-cli` 0.50.4.
+The package has no runtime dependencies. Tested on 2026-10-02 with n8n 2.41.6 (Docker image `n8nio/n8n:latest`), installed the way the Community nodes screen installs packages. Built with `@n8n/node-cli` 0.50.4.
 
 ## Resources
 

@@ -1,7 +1,7 @@
 {
 	"name": "n8n-nodes-weio",
 	"version": "0.1.1",
-	"description": "n8n community node for the Weio website-facts API: check a website HTTPS certificate and read public business contact facts (existing API key holders). Made by Weio, Inc.",
+	"description": "Retired: the Weio website-facts API that this n8n community node calls is switched off. Made by Weio, Inc.",
 	"license": "MIT",
 	"homepage": "https://github.com/weioai/n8n-nodes-weio#readme",
 	"keywords": [
